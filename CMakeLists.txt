@@ -33,8 +33,14 @@ set_target_properties(rpi_sbus PROPERTIES C_STANDARD 99 CXX_STANDARD 11)
 add_library(sbuslib ALIAS rpi_sbus)
 
 ## installation configuration
+# Export set the target is installed into. Defaults to xmotionTargets for
+# backward compatibility with existing embedders; a parent project that bundles
+# rpi_sbus can override it, e.g.:
+#   set(RPI_SBUS_EXPORT_SET <their-set> CACHE STRING "" FORCE)
+set(RPI_SBUS_EXPORT_SET xmotionTargets CACHE STRING
+    "CMake export set the rpi_sbus target is installed into")
 install(TARGETS rpi_sbus
-    EXPORT xmotionTargets
+    EXPORT ${RPI_SBUS_EXPORT_SET}
     LIBRARY DESTINATION lib
     ARCHIVE DESTINATION lib
     RUNTIME DESTINATION bin
